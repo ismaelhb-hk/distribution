@@ -16,14 +16,21 @@
 -->
 
     <!-- actions opening views on models -->
-<!--
-    <record model="ir.actions.act_window" id="distribution.action_window">
-      <field name="name">distribution window</field>
-      <field name="res_model">distribution.distribution</field>
+
+    <record model="ir.actions.act_window" 
+      id="distribution.action_order_window">
+      <field name="name">distribution Order window</field>
+      <field name="res_model">distribution.order</field>
       <field name="view_mode">tree,form</field>
     </record>
--->
 
+    <record model="ir.actions.act_window" 
+      id="distribution.action_item_window">
+      <field name="name">distribution Item window</field>
+      <field name="res_model">distribution.Item</field>
+      <field name="view_mode">tree,form</field>
+    </record>
+    
     <!-- server action to the one above -->
 <!--
     <record model="ir.actions.server" id="distribution.action_server">
@@ -41,20 +48,21 @@
 -->
 
     <!-- Top menu item -->
-<!--
-    <menuitem name="distribution" id="distribution.menu_root"/>
--->
+
+    <menuitem name="Distribution" id="distribution.menu_root"/>
+
     <!-- menu categories -->
-<!--
-    <menuitem name="Menu 1" id="distribution.menu_1" parent="distribution.menu_root"/>
-    <menuitem name="Menu 2" id="distribution.menu_2" parent="distribution.menu_root"/>
--->
+
+    <menuitem name="Order" id="distribution.menu_1" parent="distribution.menu_root"/>
+    <menuitem name="Item" id="distribution.menu_2" parent="distribution.menu_root"/>
+
     <!-- actions -->
-<!--
-    <menuitem name="List" id="distribution.menu_1_list" parent="distribution.menu_1"
-              action="distribution.action_window"/>
-    <menuitem name="Server to list" id="distribution" parent="distribution.menu_2"
-              action="distribution.action_server"/>
--->
+
+    <menuitem name="order List" id="distribution.menu_1_list" parent="distribution.menu_1"
+              action="distribution.action_order_window"/>
+    
+    <menuitem name="Item list" id="distribution" parent="distribution.menu_2"
+              action="distribution.action_item_window"/>
+
   </data>
 </odoo>
