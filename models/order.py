@@ -25,3 +25,8 @@ class Order(models.Model):
     customer_id = fields.Many2one('res.users', string='Customer', required=True)
     administrator_ids = fields.Many2many('res.users', string='Administrators')
     item_ids = fields.One2many('distribution.item', 'order', string='Order Items')
+
+    @api.depends('item_ids.quantity', 'item_ids.price')
+    def _compute_total(self):
+        for order in self:
+            order.total = sum(item.quantity * item.price for item in order.item_ids)
