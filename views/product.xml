@@ -1,0 +1,25 @@
+<odoo>
+  <record id="view_product_tree" model="ir.ui.view">
+    <field name="name">distribution.product.tree</field>
+    <field name="model">distribution.product</field>
+    <field name="arch" type="xml">
+      <tree>
+        <field name="name"/>
+        <field name="price"/>
+        <field name="stock"/>
+        <field name="category"/>
+        <field name="brand"/>
+      </tree>
+    </field>
+  </record>
+
+  <record id="action_product_window" model="ir.actions.act_window">
+    <field name="name">Product List</field>
+    <field name="res_model">distribution.product</field>
+    <field name="view_mode">tree,form</field>
+    <field name="view_id" ref="view_product_tree"/>
+  </record>
+
+  <menuitem id="menu_product_list" name="Product List"
+            parent="menu_product" action="action_product_window"/>
+</odoo>

@@ -24,12 +24,13 @@
 
     # always loaded
     'data': [
-        # 'security/ir.model.access.csv',
         'views/views.xml',
+        'security/ir.model.access.csv',
+        'views/product.xml',
+        'views/item.xml',
+        'views/order.xml',
         'views/templates.xml',
     ],
     # only loaded in demonstration mode
-    'demo': [
-        'demo/demo.xml',
-    ],
+    'demo': [],
 }
